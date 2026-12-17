@@ -1,0 +1,8 @@
+{
+  "$schema": "../../schemas/plugin.schema.json",
+  "name": "k8s-mlops",
+  "version": "1.0.0",
+  "description": "Kubernetes security hardening, container baseline, and reproducible MLOps delivery guidelines.",
+  "author": "KzGian",
+  "tags": ["kubernetes", "mlops", "docker"]
+}

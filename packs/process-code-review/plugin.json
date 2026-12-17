@@ -1,0 +1,8 @@
+{
+  "$schema": "../../schemas/plugin.schema.json",
+  "name": "process-code-review",
+  "version": "1.0.0",
+  "description": "Technology-agnostic engineering process pack for evidence-first PR audits and blameless incident postmortems.",
+  "author": "KzGian",
+  "tags": ["process", "review", "sre"]
+}

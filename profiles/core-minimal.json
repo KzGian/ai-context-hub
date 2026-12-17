@@ -1,0 +1,9 @@
+{
+  "$schema": "../schemas/profile.schema.json",
+  "name": "core-minimal",
+  "description": "Lean baseline profile with tech-agnostic PR review and postmortem skills and zero external MCP overhead.",
+  "packs": ["process-code-review"],
+  "extra_mcps": [],
+  "max_skills": 10,
+  "max_mcp_servers": 3
+}

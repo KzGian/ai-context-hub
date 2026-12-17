@@ -1,0 +1,9 @@
+{
+  "id": "postgres-readonly",
+  "description": "Read-only PostgreSQL schema inspection and query evaluation.",
+  "required_env": ["POSTGRES_READONLY_URL"],
+  "config": {
+    "command": "npx",
+    "args": ["-y", "@modelcontextprotocol/server-postgres", "${POSTGRES_READONLY_URL}"]
+  }
+}

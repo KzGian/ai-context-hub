@@ -1,0 +1,9 @@
+{
+  "$schema": "../schemas/profile.schema.json",
+  "name": "devops-terraform",
+  "description": "Infrastructure & IaC profile bundling modular Terraform/AWS standards, PR review discipline, and GitHub/Terraform MCPs.",
+  "packs": ["terraform-aws", "process-code-review"],
+  "extra_mcps": ["github"],
+  "max_skills": 15,
+  "max_mcp_servers": 5
+}

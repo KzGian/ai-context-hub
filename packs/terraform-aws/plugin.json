@@ -1,0 +1,8 @@
+{
+  "$schema": "../../schemas/plugin.schema.json",
+  "name": "terraform-aws",
+  "version": "1.0.0",
+  "description": "Modular Terraform & AWS platform engineering rules, module review skill, and Terraform/Context7 MCP configuration.",
+  "author": "KzGian",
+  "tags": ["terraform", "aws", "iac"]
+}

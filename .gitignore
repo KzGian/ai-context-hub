@@ -1,0 +1,19 @@
+# Local secrets & environment overrides
+.env
+.env.*
+!.env.example
+
+# Generated profile bundles
+dist/
+rendered/
+
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

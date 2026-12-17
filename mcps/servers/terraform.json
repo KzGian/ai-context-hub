@@ -1,0 +1,9 @@
+{
+  "id": "terraform",
+  "description": "HashiCorp Terraform Registry provider schema, module, and docs lookup.",
+  "required_env": [],
+  "config": {
+    "command": "docker",
+    "args": ["run", "-i", "--rm", "hashicorp/terraform-mcp-server"]
+  }
+}

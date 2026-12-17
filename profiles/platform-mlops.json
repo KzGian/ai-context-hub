@@ -1,0 +1,9 @@
+{
+  "$schema": "../schemas/profile.schema.json",
+  "name": "platform-mlops",
+  "description": "Full Cloud, Kubernetes, and MLOps platform engineering profile combining IaC, container security, and review standards within strict budget caps.",
+  "packs": ["terraform-aws", "k8s-mlops", "process-code-review"],
+  "extra_mcps": ["github"],
+  "max_skills": 25,
+  "max_mcp_servers": 6
+}

@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/KzGian/ai-context-hub/main/schemas/catalog.schema.json",
+  "title": "AI Context Hub Catalog",
+  "type": "object",
+  "required": ["version", "defaults", "packs", "mcps", "profiles"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "owner": { "type": "string", "minLength": 1 },
+    "defaults": {
+      "type": "object",
+      "required": ["max_skills_per_profile", "max_mcp_servers_per_profile"],
+      "properties": {
+        "max_skills_per_profile": { "type": "integer", "minimum": 1, "maximum": 50 },
+        "max_mcp_servers_per_profile": { "type": "integer", "minimum": 1, "maximum": 20 }
+      },
+      "additionalProperties": false
+    },
+    "packs": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["category", "path", "summary"],
+        "properties": {
+          "category": { "type": "string", "enum": ["technology", "process"] },
+          "path": { "type": "string", "minLength": 1 },
+          "summary": { "type": "string", "minLength": 1 }
+        },
+        "additionalProperties": false
+      }
+    },
+    "mcps": {
+      "type": "object",
+      "additionalProperties": { "type": "string", "pattern": "\\.json$" }
+    },
+    "profiles": {
+      "type": "object",
+      "additionalProperties": { "type": "string", "pattern": "\\.json$" }
+    }
+  },
+  "additionalProperties": false
+}

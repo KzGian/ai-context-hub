@@ -1,0 +1,37 @@
+{
+  "$schema": "./schemas/catalog.schema.json",
+  "version": "1.0.0",
+  "owner": "KzGian",
+  "defaults": {
+    "max_skills_per_profile": 30,
+    "max_mcp_servers_per_profile": 8
+  },
+  "packs": {
+    "terraform-aws": {
+      "category": "technology",
+      "path": "packs/terraform-aws",
+      "summary": "Pure modular Terraform/AWS standards, external JSON policies, and pre-write module review skills."
+    },
+    "k8s-mlops": {
+      "category": "technology",
+      "path": "packs/k8s-mlops",
+      "summary": "Kubernetes security hardening, container baseline, and reproducible OIDC MLOps workflows."
+    },
+    "process-code-review": {
+      "category": "process",
+      "path": "packs/process-code-review",
+      "summary": "Evidence-first PR audit discipline and blameless incident postmortem playbooks."
+    }
+  },
+  "mcps": {
+    "github": "mcps/servers/github.json",
+    "terraform": "mcps/servers/terraform.json",
+    "context7": "mcps/servers/context7.json",
+    "postgres-readonly": "mcps/servers/postgres-readonly.json"
+  },
+  "profiles": {
+    "core-minimal": "profiles/core-minimal.json",
+    "devops-terraform": "profiles/devops-terraform.json",
+    "platform-mlops": "profiles/platform-mlops.json"
+  }
+}
