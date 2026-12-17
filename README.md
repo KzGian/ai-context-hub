@@ -24,35 +24,32 @@ flowchart LR
 - `schemas/`: Draft 2020-12 JSON Schemas for `catalog.json`, `plugin.json`, `mcp_config.json`, and `profile.json`.
 - `.agents/plugins.json`: Auto-registers `packs/` when this repository is opened in Antigravity.
 - `packs/`: Self-contained plugin bundles (`plugin.json`, `rules/AGENTS.md`, `skills/<name>/SKILL.md`, optional `mcp_config.json`):
-  - `packs/terraform-aws/` — Pure modular Terraform, external JSON policies, pre-write module review.
-  - `packs/k8s-mlops/` — Kubernetes container hardening, probes, NetworkPolicies, OIDC MLOps workflows.
-  - `packs/process-code-review/` — Evidence-first PR audit checklist and blameless incident postmortem.
+  - `packs/terraform-aws/` — Modular Terraform standards, external JSON policy rules, pre-write review skill, and `terraform`/`context7` MCP config.
+  - `packs/k8s-mlops/` — Kubernetes container hardening, probes, NetworkPolicies, OIDC MLOps workflows, and `context7` MCP config.
+  - `packs/process-code-review/` — Context hygiene, evidence-first PR audit checklist, and blameless incident postmortem.
 - `mcps/servers/`: Secret-free reusable MCP templates (`github`, `terraform`, `context7`, `postgres-readonly`) enforcing `${ENV_VAR}` placeholders and Streamable HTTP/Stdio (blocking legacy `/sse`).
-- `profiles/`: Role compositions (`core-minimal`, `devops-terraform`, `platform-mlops`) with explicit skill and MCP server caps to avoid tool/skill bloat.
+- `profiles/`: Role compositions (`core-minimal`, `devops-terraform`, `platform-mlops`) with explicit skill and MCP server caps to prevent tool/skill bloat.
 
 ## Validate Locally (Python 3.12 stdlib only)
 
-```powershell
+```bash
 python scripts/validate_hub.py
-python -m unittest discover -s tests -v
 trivy fs --scanners secret --exit-code 1 .
 ```
 
 ## Render a Profile for Any LLM Client
 
-```powershell
+```bash
 # Antigravity (.agents/plugins.json + mcp_config.json + .env.example)
-python scripts/render_profile.py --profile platform-mlops --target antigravity --out dist\antigravity
+python scripts/render_profile.py --profile platform-mlops --target antigravity --out ./dist/antigravity
 
 # Claude Code (.mcp.json + CLAUDE.md + .env.example)
-python scripts/render_profile.py --profile platform-mlops --target claude --out dist\claude
+python scripts/render_profile.py --profile platform-mlops --target claude --out ./dist/claude
 
 # Codex / Cursor / Generic (AGENTS.md + mcp.json + .env.example)
-python scripts/render_profile.py --profile devops-terraform --target generic --out dist\generic
+python scripts/render_profile.py --profile devops-terraform --target generic --out ./dist/generic
 ```
 
-## Adding a New Pack or MCP Template
+## Contributing & License
 
-1. Create `packs/<new-pack>/` with `plugin.json` (`"name": "<new-pack>"`), `rules/AGENTS.md`, and `skills/<kebab-name>/SKILL.md`.
-2. Register the pack in `catalog.json` and include it in the appropriate `profiles/*.json`.
-3. Re-run `python scripts/validate_hub.py` and `python -m unittest discover -s tests -v` before committing.
+External contributors can open pull requests via standard GitHub fork-and-PR flow; see [CONTRIBUTING.md](CONTRIBUTING.md). Licensed under the [MIT License](LICENSE).

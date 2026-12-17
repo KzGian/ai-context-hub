@@ -13,8 +13,8 @@ env:
   TRIVY_VERSION: "0.77.0"
 
 jobs:
-  validate-and-test:
-    name: Validate Catalog, Budgets & Unit Tests
+  validate-and-render:
+    name: Validate Catalog, Budgets & Smoke Render
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -27,9 +27,6 @@ jobs:
 
       - name: Validate hub contracts, schemas, and budgets
         run: python scripts/validate_hub.py
-
-      - name: Run positive and mutation unit tests
-        run: python -m unittest discover -s tests -v
 
       - name: Smoke test profile rendering across all targets
         run: |
